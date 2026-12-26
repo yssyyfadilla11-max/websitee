@@ -1,0 +1,419 @@
+<!DOCTYPE html>
+<html lang="id" class="scroll-smooth">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>E-Birth Plan — Rencana Persalinan Ibu</title>
+<script src="https://cdn.tailwindcss.com/3.4.17"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Nunito:wght@700;800&display=swap" rel="stylesheet">
+<script>tailwind.config={theme:{extend:{colors:{cream:'#FFF9F5',sage:{50:'#F2F7F5',100:'#E3EFEA',200:'#C5DDD4',500:'#5E8B7E',600:'#497065',700:'#395850'},blush:{50:'#FEF5F2',100:'#FDEEE9',200:'#F9D6CB',400:'#E99682',500:'#D97B66'},cocoa:{400:'#8B7D76',500:'#6E635E',700:'#4D433E',800:'#3A322E'},sand:'#EAE0D8'},fontFamily:{sans:['Inter','system-ui','sans-serif'],display:['Nunito','Inter','sans-serif']}}}}</script>
+<style>
+html{font-size:16px}body{background:#FFF9F5;color:#3A322E;font-size:15px;line-height:1.55;overflow-x:hidden}
+.font-display{font-family:'Nunito','Inter',sans-serif}
+.vp,.sp{display:none}.vp.on,.sp.on{display:block;animation:fs .3s ease}
+@keyframes fs{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:translateY(0)}}
+.inp{display:block;box-sizing:border-box;width:100%;max-width:100%;min-width:0;border:1.5px solid #EAE0D8;background:#FFFCFA;border-radius:14px;padding:.6rem .85rem;font-size:.93rem;outline:none;transition:.2s}
+input[type=date].inp,input[type=time].inp{-webkit-appearance:none;appearance:none;display:block;box-sizing:border-box;width:100%!important;max-width:100%!important;min-width:0!important;height:42px;min-height:42px;line-height:1.4;text-align:left;padding:.55rem .85rem;background-color:#FFFCFA;overflow:hidden}
+input[type=date].inp::-webkit-date-and-time-value,input[type=time].inp::-webkit-date-and-time-value{text-align:left}
+.inp:focus{border-color:#5E8B7E;background:#fff;box-shadow:0 0 0 3px rgba(94,139,126,.14)}
+.cc{transition:.15s}.cc.sel{border-color:#5E8B7E;background:#EAF3F0}.cc.sel .cb{background:#5E8B7E;border-color:#5E8B7E;color:#fff}
+.acc .ac{max-height:0;overflow:hidden;transition:max-height .3s ease,opacity .25s ease;opacity:0}.acc.open .ac{max-height:1200px;opacity:1}.acc.open .ch{transform:rotate(180deg)}
+.ps{background:#fff;border:1.5px solid #D9CFC7;border-radius:16px;padding:24px 28px;font-size:12px;line-height:1.45}
+.psec{border:1px solid #C9DDD6;border-radius:10px;margin-bottom:10px;overflow:hidden;break-inside:avoid}
+.ph{background:#EAF3F0;color:#2D4F45;font-weight:800;font-size:11.5px;text-transform:uppercase;padding:5px 10px;border-bottom:1px solid #C9DDD6}.ph.b{background:#FDEEE9;color:#8C4736;border-color:#F2D2C7}
+.pb{padding:8px 10px}.pg2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:5px 14px}.pg3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:4px 10px}
+.pk{display:flex;align-items:flex-start;gap:5px;font-size:11px}.px{display:inline-flex;align-items:center;justify-content:center;width:12px;height:12px;min-width:12px;border:1.2px solid #5E8B7E;border-radius:3px;font-size:9px;margin-top:2px;color:#fff}.px.on{background:#5E8B7E}
+.pr{display:flex;gap:5px;font-size:11px;margin-bottom:2px}.pl{min-width:108px;color:#5C524D}.pv{flex:1;border-bottom:1px dotted #9E928B;font-weight:600;padding:0 3px}
+@media print{.np{display:none!important}#v-prev{display:block!important}.ps{border:none;padding:0;border-radius:0}body{background:#fff}}
+@media(max-width:640px){.pg2,.pg3{grid-template-columns:1fr}.ps{padding:16px}}
+</style>
+</head>
+<body class="font-sans min-h-screen flex flex-col">
+<header class="np sticky top-0 z-40 bg-cream/95 backdrop-blur border-b border-sand">
+ <div class="max-w-5xl mx-auto px-4 h-16 flex items-center justify-between gap-2">
+  <button type="button" data-nav="home" class="flex items-center gap-2 text-left shrink-0">
+   <span class="w-9 h-9 rounded-2xl bg-sage-100 text-sage-600 flex items-center justify-center text-lg">👶</span>
+   <span class="leading-tight"><span class="block font-display font-extrabold text-cocoa-800 text-base">E-Birth Plan</span><span class="hidden sm:block text-[11px] text-cocoa-400">Rencana Persalinan Ibu</span></span>
+  </button>
+  <nav class="flex items-center bg-white border border-sand rounded-full p-1 gap-0.5 text-xs sm:text-sm font-semibold">
+   <button type="button" data-nav="home" class="nv px-3 py-1.5 rounded-full">Beranda</button>
+   <button type="button" data-nav="form" class="nv px-3 py-1.5 rounded-full">Form</button>
+   <button type="button" data-nav="edu" class="nv px-3 py-1.5 rounded-full">Edukasi</button>
+  </nav>
+  <button type="button" data-nav="prev" class="hidden sm:inline-flex items-center gap-1 px-3.5 py-2 rounded-full bg-blush-100 hover:bg-blush-200 text-blush-500 text-xs font-bold">🖨️ PDF</button>
+ </div>
+</header>
+<main class="flex-1 w-full max-w-5xl mx-auto px-4 py-6">
+<!-- BERANDA -->
+<section id="v-home" class="vp on">
+ <div class="rounded-[2rem] bg-gradient-to-br from-white via-sage-50 to-blush-50 border border-sand p-6 sm:p-9 grid md:grid-cols-12 gap-6 items-center">
+  <div class="md:col-span-7 space-y-4">
+   <span class="inline-flex px-3 py-1 rounded-full bg-blush-100 text-blush-500 text-xs font-bold">✨ Teman Persiapan Lahiran</span>
+   <h1 class="font-display font-extrabold text-2xl sm:text-3xl text-cocoa-800 leading-tight">Rencanakan Hari Bahagia Ibu dengan <span class="text-sage-600">Tenang</span> &amp; <span class="text-blush-500">Hangat</span></h1>
+   <p class="text-cocoa-500 text-sm sm:text-base">Susun harapan persalinan Ibu lewat formulir interaktif yang rapi, lengkap dengan checklist tas persiapan dan edukasi menjelang persalinan.</p>
+   <div class="flex flex-wrap gap-3">
+    <button type="button" data-nav="form" class="px-6 py-3 rounded-2xl bg-sage-500 hover:bg-sage-600 text-white font-display font-bold text-sm">Mulai Isi Birth Plan →</button>
+    <button type="button" data-nav="edu" class="px-5 py-3 rounded-2xl bg-white border border-sand text-cocoa-700 font-semibold text-sm">Hal-Hal yang Perlu Diketahui</button>
+   </div>
+  </div>
+  <div class="md:col-span-5 flex justify-center">
+   <svg viewBox="0 0 260 220" class="w-56 sm:w-64 h-auto" aria-label="Ilustrasi ibu hamil">
+    <circle cx="130" cy="110" r="95" fill="#FDEEE9" opacity=".65"/><path d="M55 150q-15-25 10-40M205 150q15-25-10-40" stroke="#7CA89B" stroke-width="5" stroke-linecap="round" fill="none"/>
+    <circle cx="70" cy="70" r="5" fill="#E99682"/><circle cx="192" cy="65" r="4" fill="#E99682"/><path d="M180 42l3 6 6 3-6 3-3 6-3-6-6-3 6-3z" fill="#F2B8A6"/>
+    <ellipse cx="130" cy="158" rx="44" ry="42" fill="#C5DDD4"/><path d="M98 118q32-12 64 0l10 72H88z" fill="#89B2A5"/>
+    <circle cx="130" cy="78" r="28" fill="#5A463B"/><circle cx="130" cy="82" r="23" fill="#F3CBB0"/>
+    <path d="M107 78q15-22 46-4-4-20-25-20t-21 24z" fill="#5A463B"/>
+    <path d="M120 84q3 4 6 0M134 84q3 4 6 0" stroke="#4D433E" stroke-width="2" fill="none" stroke-linecap="round"/>
+    <path d="M124 94q6 5 12 0" stroke="#C97B63" stroke-width="2" fill="none" stroke-linecap="round"/>
+    <ellipse cx="115" cy="90" rx="4" ry="2.5" fill="#F2A999" opacity=".7"/><ellipse cx="145" cy="90" rx="4" ry="2.5" fill="#F2A999" opacity=".7"/>
+    <ellipse cx="130" cy="152" rx="28" ry="24" fill="#E3EFEA"/>
+    <path d="M102 142q22 10 28 24M158 142q-22 10-28 24" stroke="#F3CBB0" stroke-width="9" stroke-linecap="round" fill="none"/>
+    <path d="M122 135c0-6 8-6 8 0 0-6 8-6 8 0 0 8-8 12-8 12s-8-4-8-12z" fill="#E99682"/>
+   </svg>
+  </div>
+ </div>
+ <!-- Afirmasi -->
+ <div class="mt-5 rounded-[1.75rem] bg-gradient-to-r from-blush-50 via-white to-sage-50 border border-blush-200 p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+  <div class="flex items-start gap-3">
+   <span class="w-10 h-10 rounded-2xl bg-blush-100 text-blush-500 flex items-center justify-center shrink-0 text-lg">💛</span>
+   <div>
+    <div class="flex items-center gap-2 mb-1"><span class="text-xs font-extrabold uppercase text-blush-500">Afirmasi Positif Ibu</span><span id="af-c" class="hidden px-2 py-0.5 rounded-full bg-white border border-blush-200 text-[11px] font-bold text-blush-500"></span></div>
+    <p id="af-t" class="font-display font-bold text-base text-cocoa-800"></p>
+   </div>
+  </div>
+  <div class="flex gap-2 shrink-0 self-end sm:self-center">
+   <button type="button" id="af-f" class="px-3.5 py-2 rounded-xl bg-white border border-blush-200 text-xs font-semibold">♡ Simpan</button>
+   <button type="button" id="af-n" class="px-4 py-2 rounded-xl bg-blush-400 hover:bg-blush-500 text-white text-xs font-bold">↻ Ganti</button>
+  </div>
+ </div>
+ <div id="hm-prog" class="hidden mt-4 rounded-2xl bg-white border border-sage-200 p-4 flex flex-wrap items-center justify-between gap-3">
+  <div><p class="font-display font-bold text-sm" id="hm-pt">Draf tersimpan otomatis</p><p class="text-xs text-cocoa-500" id="hm-ps"></p></div>
+  <div class="flex gap-2"><button type="button" data-nav="form" class="px-4 py-2 rounded-xl bg-sage-500 text-white text-xs font-bold">Lanjutkan</button><button type="button" data-nav="prev" class="px-4 py-2 rounded-xl bg-blush-100 text-blush-500 text-xs font-bold">Lihat PDF</button></div>
+ </div>
+ <div class="mt-6 grid md:grid-cols-3 gap-4">
+  <article class="bg-white rounded-3xl border border-sand p-5"><div class="text-2xl mb-2">📝</div><h2 class="font-display font-extrabold text-lg mb-2">Apa itu <em>Birth Plan</em>?</h2><p class="text-sm text-cocoa-500">Catatan tertulis berisi harapan dan pilihan Ibu selama melahirkan. Disusun sejak hamil bersama suami atau pendamping (dengan arahan bidan), lalu diserahkan ke tenaga kesehatan saat hari persalinan tiba.</p></article>
+  <article class="bg-white rounded-3xl border border-sand p-5"><div class="text-2xl mb-2">💗</div><h2 class="font-display font-extrabold text-lg mb-2">Mengapa Penting?</h2><ul class="space-y-2 text-sm text-cocoa-500"><li>✓ <b>Komunikasi lebih lancar</b> dengan tim yang menolong.</li><li>✓ <b>Ibu ikut menentukan</b> dan memahami pilihannya.</li><li>✓ <b>Hati lebih tenang</b>, merasa didukung, dan minim cemas.</li></ul></article>
+  <article class="bg-white rounded-3xl border border-sand p-5"><div class="text-2xl mb-2">💡</div><h2 class="font-display font-extrabold text-lg mb-2">Hal yang Perlu Diingat</h2><ul class="space-y-2 text-sm text-cocoa-500"><li>🌸 Tetap fleksibel demi keselamatan Ibu dan bayi.</li><li>🛡️ Siapkan <b>rencana cadangan</b> bila kondisi berubah.</li><li>🩺 Diskusikan dengan bidan/dokter sebelum hari persalinan.</li><li>📄 Simpan hasil cetak PDF sebagai <b>bukti pengisian</b>.</li></ul></article>
+ </div>
+</section>
+<!-- FORM -->
+<section id="v-form" class="vp">
+ <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-3 mb-4">
+  <div><span class="text-xs font-bold text-sage-600 uppercase">E-Birth Plan</span><h1 class="font-display font-extrabold text-2xl sm:text-3xl">Form Rencana Persalinan</h1><p class="text-xs sm:text-sm text-cocoa-500">Centang pilihan Ibu sesuai kenyamanan (boleh lebih dari satu). Isian otomatis tersimpan di perangkat ini.</p></div>
+  <div class="flex flex-wrap gap-2">
+   <button type="button" id="b-samp" class="px-3 py-2 rounded-xl bg-white border border-sand text-xs font-semibold">✨ Isi Contoh</button>
+   <button type="button" id="b-rst" class="px-3 py-2 rounded-xl bg-white border border-sand text-blush-500 text-xs font-semibold">↻ Reset</button>
+   <button type="button" data-nav="prev" class="px-3.5 py-2 rounded-xl bg-blush-100 text-blush-500 text-xs font-bold">🖨️ Lihat PDF</button>
+  </div>
+ </div>
+ <div class="bg-white rounded-2xl border border-sand p-3.5 mb-5">
+  <div class="flex justify-between text-xs font-semibold mb-1.5"><span id="st-lbl">Tahap 1 dari 7</span><span id="bag-mini" class="text-sage-600">Tas: 0%</span></div>
+  <div class="w-full h-2.5 bg-sage-50 rounded-full overflow-hidden mb-3"><div id="st-bar" class="h-full bg-sage-500 rounded-full transition-all" style="width:14%"></div></div>
+  <div id="st-pills" class="flex gap-1.5 overflow-x-auto pb-1"></div>
+ </div>
+ <div class="bg-white rounded-[1.75rem] border border-sand p-5 sm:p-7">
+  <div class="sp on" data-step="0">
+   <h2 class="font-display font-extrabold text-lg sm:text-xl mb-1">Identitas &amp; Pengkajian</h2>
+   <p class="text-xs text-cocoa-400 mb-5">Isi data dasar Ibu, suami, bidan pendamping, dan jarak rumah ke tempat bersalin.</p>
+   <div id="s1-top" class="grid grid-cols-1 sm:grid-cols-2 gap-x-6 gap-y-4 mb-6"></div>
+   <div class="grid grid-cols-1 lg:grid-cols-2 gap-5 mb-5">
+    <div class="min-w-0 overflow-hidden rounded-2xl bg-blush-50/70 border border-blush-200 p-4 sm:p-5 space-y-3"><div class="font-display font-bold text-sm text-blush-500">💗 Data Identitas Ibu</div><div id="s1-ibu" class="grid grid-cols-1 sm:grid-cols-2 gap-3"></div></div>
+    <div class="min-w-0 overflow-hidden rounded-2xl bg-sage-50/70 border border-sage-200 p-4 sm:p-5 space-y-3"><div class="flex flex-wrap justify-between items-center gap-2"><span class="font-display font-bold text-sm text-sage-700">👨 Data Identitas Suami</span><button type="button" id="b-cpy" class="text-[11px] font-semibold text-sage-600 underline shrink-0">Sama dgn alamat ibu</button></div><div id="s1-suami" class="grid grid-cols-1 sm:grid-cols-2 gap-3"></div></div>
+   </div>
+   <div class="min-w-0 overflow-hidden rounded-2xl bg-cream border border-sand p-4 sm:p-5"><p class="text-xs font-bold mb-3">Perkiraan jarak &amp; waktu tempuh dari rumah ke fasilitas kesehatan terdekat</p><div class="grid grid-cols-1 sm:grid-cols-3 gap-3 max-w-lg"><div class="flex items-center gap-2 min-w-0"><input type="text" data-f="jarak_km" class="inp flex-1 min-w-0" placeholder="3"><span class="text-xs font-medium shrink-0 w-9">km</span></div><div class="flex items-center gap-2 min-w-0"><input type="text" data-f="jarak_jam" class="inp flex-1 min-w-0" placeholder="0"><span class="text-xs font-medium shrink-0 w-9">jam</span></div><div class="flex items-center gap-2 min-w-0"><input type="text" data-f="jarak_menit" class="inp flex-1 min-w-0" placeholder="15"><span class="text-xs font-medium shrink-0 w-9">menit</span></div></div></div>
+  </div>
+  <div class="sp" data-step="1"><h2 class="font-display font-extrabold text-lg sm:text-xl mb-1">Rencana Utama &amp; Dukungan</h2><p class="text-xs text-cocoa-400 mb-4">Tentukan tempat bersalin, penolong, transportasi, pendamping, dan biaya.</p><div id="g-s2" class="space-y-5"></div></div>
+  <div class="sp" data-step="2">
+   <div class="rounded-2xl bg-gradient-to-r from-blush-50 via-cream to-sage-50 border border-sand p-4 mb-5 flex flex-col sm:flex-row items-center gap-4">
+    <svg viewBox="0 0 120 110" class="w-24 h-24 shrink-0" aria-label="Ilustrasi tas persalinan"><rect x="18" y="34" width="84" height="62" rx="16" fill="#FDEEE9" stroke="#E99682" stroke-width="3"/><path d="M40 34q0-18 20-18t20 18" fill="none" stroke="#E99682" stroke-width="5"/><rect x="30" y="48" width="26" height="30" rx="6" fill="#C5DDD4"/><rect x="64" y="48" width="26" height="30" rx="6" fill="#fff" stroke="#EAE0D8" stroke-width="2"/><path d="M56 66c0-4 4-4 4 0 0-4 4-4 4 0 0 5-4 8-4 8s-4-3-4-8z" fill="#E99682"/></svg>
+    <div class="flex-1 w-full"><h2 class="font-display font-extrabold text-lg sm:text-xl">Checklist Tas Persiapan</h2><p class="text-xs text-cocoa-500 mb-3">Centang dokumen dan barang yang sudah Ibu siapkan.</p>
+     <div class="grid sm:grid-cols-2 gap-3">
+      <div class="bg-white rounded-xl p-2.5 border border-blush-200"><div class="flex justify-between text-xs font-bold mb-1"><span class="text-blush-500">Tas Ibu</span><span id="bi-p">0%</span></div><div class="h-2 bg-blush-50 rounded-full overflow-hidden"><div id="bi-b" class="h-full bg-blush-400 transition-all" style="width:0%"></div></div></div>
+      <div class="bg-white rounded-xl p-2.5 border border-sage-200"><div class="flex justify-between text-xs font-bold mb-1"><span class="text-sage-600">Tas Bayi</span><span id="bb-p">0%</span></div><div class="h-2 bg-sage-50 rounded-full overflow-hidden"><div id="bb-b" class="h-full bg-sage-500 transition-all" style="width:0%"></div></div></div>
+     </div>
+    </div>
+   </div>
+   <div id="g-s3" class="space-y-5"></div>
+  </div>
+  <div class="sp" data-step="3"><h2 class="font-display font-extrabold text-lg sm:text-xl mb-1">Suasana, Posisi &amp; Pereda Nyeri</h2><p class="text-xs text-cocoa-400 mb-4">Pilih suasana ruang bersalin, posisi nyaman, dan cara meredakan nyeri.</p><div id="g-s4" class="space-y-5"></div></div>
+  <div class="sp" data-step="4"><h2 class="font-display font-extrabold text-lg sm:text-xl mb-1">Kelahiran Normal &amp; Tali Pusat Bayi</h2><p class="text-xs text-cocoa-400 mb-4">Harapan selama bayi lahir, jam pertama, serta perawatan dasar tali pusat.</p><div id="g-s5" class="space-y-5"></div></div>
+  <div class="sp" data-step="5"><h2 class="font-display font-extrabold text-lg sm:text-xl mb-1">Rencana Kegawatdaruratan</h2><p class="text-xs text-cocoa-400 mb-4">Rencana cadangan demi keselamatan Ibu dan bayi bila kondisi berubah.</p><div id="g-s6" class="space-y-5"></div></div>
+  <div class="sp" data-step="6"><h2 class="font-display font-extrabold text-lg sm:text-xl mb-1">Postpartum, Rawat Gabung &amp; ASI Eksklusif</h2><p class="text-xs text-cocoa-400 mb-4">Rencana perawatan bersama bayi dan menyusui setelah melahirkan.</p><div id="g-s7" class="space-y-5"></div></div>
+  <div class="mt-7 pt-4 border-t border-sand flex justify-between">
+   <button type="button" id="b-prev" class="px-4 py-2.5 rounded-2xl bg-cream border border-sand text-sm font-semibold disabled:opacity-40">← Sebelumnya</button>
+   <button type="button" id="b-next" class="px-5 py-2.5 rounded-2xl bg-sage-500 text-white font-display font-bold text-sm">Selanjutnya →</button>
+  </div>
+ </div>
+</section>
+<!-- HAL-HAL YANG PERLU DIKETAHUI -->
+<section id="v-edu" class="vp space-y-5">
+ <div class="rounded-[2rem] bg-gradient-to-br from-sage-50 via-white to-blush-50 border border-sand p-6 flex flex-col md:flex-row items-center gap-5">
+  <svg viewBox="0 0 150 140" class="w-32 h-32 shrink-0" aria-label="Ilustrasi edukasi ibu dan bayi">
+   <defs>
+    <linearGradient id="eduBg" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#FDEEE9"/><stop offset="100%" stop-color="#E3EFEA"/></linearGradient>
+    <linearGradient id="bookG" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#7CA89B"/><stop offset="100%" stop-color="#5E8B7E"/></linearGradient>
+   </defs>
+   <circle cx="75" cy="70" r="62" fill="url(#eduBg)"/>
+   <path d="M24 58l2.5 5 5 2.5-5 2.5-2.5 5-2.5-5-5-2.5 5-2.5z" fill="#E99682"/>
+   <circle cx="126" cy="40" r="4" fill="#F2B8A6"/>
+   <circle cx="118" cy="108" r="3.5" fill="#89B2A5"/>
+   <path d="M26 98q12-16 24-4" stroke="#89B2A5" stroke-width="3.5" stroke-linecap="round" fill="none"/>
+   <path d="M124 88q-12-14-20-2" stroke="#E99682" stroke-width="3" stroke-linecap="round" fill="none" opacity=".75"/>
+   <rect x="34" y="42" width="82" height="62" rx="12" fill="url(#bookG)" opacity=".15"/>
+   <path d="M75 46c-14-8-28-6-36-1v50c8-5 22-7 36 1 14-8 28-6 36-1V45c-8-5-22-7-36 1z" fill="#fff" stroke="#5E8B7E" stroke-width="2.5" stroke-linejoin="round"/>
+   <line x1="75" y1="46" x2="75" y2="96" stroke="#C5DDD4" stroke-width="2.5"/>
+   <rect x="46" y="56" width="21" height="3.5" rx="1.75" fill="#C5DDD4"/>
+   <rect x="46" y="64" width="17" height="3.5" rx="1.75" fill="#E3EFEA"/>
+   <rect x="46" y="72" width="20" height="3.5" rx="1.75" fill="#C5DDD4"/>
+   <rect x="46" y="80" width="13" height="3.5" rx="1.75" fill="#E3EFEA"/>
+   <path d="M84 68c0-5 6.5-5 6.5 0 0-5 6.5-5 6.5 0 0 6.5-6.5 10.5-6.5 10.5S84 74.5 84 68z" fill="#E99682"/>
+   <rect x="82" y="83" width="17" height="3.5" rx="1.75" fill="#F9D6CB"/>
+   <circle cx="75" cy="30" r="14" fill="#FDEEE9" stroke="#E99682" stroke-width="2"/>
+   <path d="M75 23v8M75 35.5h.01" stroke="#D97B66" stroke-width="3" stroke-linecap="round"/>
+  </svg>
+  <div class="text-center md:text-left">
+   <span class="inline-flex px-3 py-1 rounded-full bg-sage-100 text-sage-700 text-xs font-bold">Panduan Ibu Hamil</span>
+   <h1 class="font-display font-extrabold text-2xl sm:text-3xl mt-2 mb-1">Hal-Hal yang Perlu Diketahui</h1>
+   <p class="text-sm text-cocoa-500 max-w-xl">Rangkuman rapi seputar tanda persalinan, posisi nyaman, alur jam pertama, perawatan tali pusat, serta ASI eksklusif agar Ibu lebih siap dan tenang.</p>
+  </div>
+ </div>
+ <!-- Filter & Daftar Materi -->
+ <div class="bg-white rounded-3xl border border-sand p-4 sm:p-5 space-y-4">
+  <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 pb-3 border-b border-sand/70">
+   <h2 class="font-display font-extrabold text-base sm:text-lg text-cocoa-800">📚 Materi Persiapan Persalinan</h2>
+   <span class="text-xs text-cocoa-400">Ketuk judul untuk membuka bacaan</span>
+  </div>
+  <div id="ed-fl" class="flex flex-wrap gap-2">
+   <button type="button" data-ef="all" class="ef px-4 py-1.5 rounded-full text-xs font-bold bg-sage-500 text-white">Semua Materi</button>
+   <button type="button" data-ef="tanda" class="ef px-4 py-1.5 rounded-full text-xs font-semibold bg-cream border border-sand">Tanda Lahir &amp; Bahaya</button>
+   <button type="button" data-ef="posisi" class="ef px-4 py-1.5 rounded-full text-xs font-semibold bg-cream border border-sand">Posisi &amp; Nyeri</button>
+   <button type="button" data-ef="jam1" class="ef px-4 py-1.5 rounded-full text-xs font-semibold bg-cream border border-sand">Jam Pertama &amp; Diskusi Bidan</button>
+   <button type="button" data-ef="pasca" class="ef px-4 py-1.5 rounded-full text-xs font-semibold bg-cream border border-sand">Tali Pusat &amp; ASI Eksklusif</button>
+  </div>
+  <div id="ed-ls" class="space-y-3"></div>
+ </div>
+ <!-- Video Edukasi -->
+ <div class="bg-white rounded-3xl border border-sand p-5">
+  <div class="mb-3">
+   <h2 class="font-display font-extrabold text-base sm:text-lg">🎬 Video Edukasi Pilihan untuk Ibu</h2>
+   <p class="text-xs text-cocoa-400">Ketuk kartu video untuk menonton langsung di YouTube.</p>
+  </div>
+  <div class="grid md:grid-cols-2 gap-4">
+   <a href="https://www.youtube.com/watch?v=eAdL2aNC6z0" target="_blank" rel="noopener noreferrer" class="rounded-2xl overflow-hidden border border-sand bg-cream hover:border-sage-500 transition block">
+    <div class="relative aspect-video bg-sage-100"><img src="https://i.ytimg.com/vi/eAdL2aNC6z0/maxresdefault.jpg" alt="5 Posisi Melahirkan Normal" class="w-full h-full object-cover"><span class="absolute inset-0 bg-black/20 flex items-center justify-center"><span class="w-12 h-12 rounded-full bg-white text-blush-500 flex items-center justify-center text-xl shadow">▶</span></span><span class="absolute bottom-2 right-2 px-2 py-0.5 rounded bg-black/75 text-white text-[10px] font-bold">0:53</span></div>
+    <div class="p-3 flex justify-between items-center gap-2"><div><p class="font-display font-bold text-sm">5 Posisi Melahirkan Normal</p><p class="text-[11px] text-cocoa-400">Sumber: YouTube Teman Bumil dan Parenting</p></div><span class="px-3 py-1 rounded-lg bg-sage-500 text-white text-xs font-bold">Putar</span></div>
+   </a>
+   <a href="https://www.youtube.com/watch?v=tab2NTw4rxA" target="_blank" rel="noopener noreferrer" class="rounded-2xl overflow-hidden border border-sand bg-cream hover:border-sage-500 transition block">
+    <div class="relative aspect-video bg-blush-100"><img src="https://i.ytimg.com/vi/tab2NTw4rxA/maxresdefault.jpg" alt="Teknik Pernapasan Biar Lancar" class="w-full h-full object-cover"><span class="absolute inset-0 bg-black/20 flex items-center justify-center"><span class="w-12 h-12 rounded-full bg-white text-blush-500 flex items-center justify-center text-xl shadow">▶</span></span><span class="absolute bottom-2 right-2 px-2 py-0.5 rounded bg-black/75 text-white text-[10px] font-bold">9:10</span></div>
+    <div class="p-3 flex justify-between items-center gap-2"><div><p class="font-display font-bold text-sm">Teknik Pernapasan Biar Lancar</p><p class="text-[11px] text-cocoa-400">Sumber: YouTube Teman Bumil dan Parenting</p></div><span class="px-3 py-1 rounded-lg bg-sage-500 text-white text-xs font-bold">Putar</span></div>
+   </a>
+  </div>
+ </div>
+ <!-- Sumber Resmi Kemenkes RI -->
+ <div class="bg-white/85 rounded-2xl border border-sand p-4 sm:p-5 text-xs text-cocoa-600">
+  <p class="font-display font-bold text-sm text-cocoa-800 mb-2">📖 Sumber Materi: Kementerian Kesehatan RI</p>
+  <ul class="space-y-1.5 list-disc pl-4">
+   <li><a href="https://keslan.kemkes.go.id/view_artikel/1136/tanda-tanda-bahaya-pada-ibu-hamil" target="_blank" rel="noopener noreferrer" class="underline hover:text-sage-600">Tanda-Tanda Bahaya pada Ibu Hamil</a> — Keslan Kemenkes RI</li>
+   <li><a href="https://ayosehat.kemkes.go.id/tanda-bahaya-kehamilan-yang-harus-diketahui-oleh-ibu-hamil" target="_blank" rel="noopener noreferrer" class="underline hover:text-sage-600">Tanda Bahaya Kehamilan yang Harus Diketahui</a> — Ayo Sehat Kemenkes RI</li>
+   <li><a href="https://keslan.kemkes.go.id/view_artikel/3417/bagaimana-metode-perawatan-tali-pusat-yang-tepat" target="_blank" rel="noopener noreferrer" class="underline hover:text-sage-600">Bagaimana Metode Perawatan Tali Pusat yang Tepat?</a> — Keslan Kemenkes RI (Buku KIA)</li>
+   <li><a href="https://jdih.kemkes.go.id/storage/documents/pdfs/2014permenkes053.pdf" target="_blank" rel="noopener noreferrer" class="underline hover:text-sage-600">Permenkes RI Nomor 53 Tahun 2014</a> tentang Pelayanan Kesehatan Neonatal Esensial</li>
+   <li><a href="https://ayosehat.kemkes.go.id/asi-eksklusif-6-bulan" target="_blank" rel="noopener noreferrer" class="underline hover:text-sage-600">ASI Eksklusif 6 Bulan Kuncinya</a> — Ayo Sehat Kemenkes RI</li>
+  </ul>
+ </div>
+</section>
+<!-- PDF PREVIEW -->
+<section id="v-prev" class="vp">
+ <div class="np mb-4 bg-white border border-sand rounded-2xl p-4 space-y-3">
+  <div class="flex flex-wrap items-center justify-between gap-3">
+   <div><h1 class="font-display font-extrabold text-lg">Pratinjau Formulir &amp; Cetak PDF</h1><p class="text-xs text-cocoa-500">Pastikan seluruh pilihan sudah sesuai, lalu simpan sebagai PDF.</p></div>
+   <div class="flex flex-wrap gap-2">
+    <button type="button" data-nav="form" class="px-4 py-2 rounded-xl bg-cream border border-sand text-xs font-semibold">Edit Form</button>
+    <button type="button" id="b-svsub" class="px-4 py-2 rounded-xl bg-blush-400 text-white text-xs font-bold">Simpan Data Ibu</button>
+    <button type="button" id="b-prt" class="px-5 py-2 rounded-xl bg-sage-500 text-white text-xs font-bold">🖨️ Cetak / Simpan PDF</button>
+   </div>
+  </div>
+  <div class="rounded-xl bg-sage-50 border border-sage-200 p-3.5 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+   <div class="text-xs text-cocoa-700 leading-relaxed">
+    <p class="font-display font-bold text-sage-700 mb-0.5">📎 Bukti Pengisian &amp; Pengumpulan PDF</p>
+    <p>1) Klik <b>Cetak / Simpan PDF</b> lalu pilih <b>Simpan sebagai PDF</b> (atau Screenshot). 2) Simpan file PDF tersebut untuk dibawa saat persalinan dan <b>kumpulkan/unggah</b> sebagai bukti bahwa Ibu telah mengisi <em>E-Birth Plan</em>.</p>
+   </div>
+   <a id="b-gform" href="#" target="_blank" rel="noopener noreferrer" class="hidden shrink-0 px-4 py-2 rounded-xl bg-white border border-sage-500 text-sage-700 hover:bg-sage-100 text-xs font-bold text-center">📤 Unggah PDF (Google Form)</a>
+  </div>
+  <div id="pdf-status" class="hidden rounded-xl bg-emerald-50 border border-emerald-200 px-3.5 py-2.5 text-xs text-emerald-800 flex items-center justify-between gap-2">
+   <span id="pdf-status-t" class="font-bold">✅ PDF berhasil diunduh / disimpan.</span>
+   <span id="pdf-status-w" class="text-[11px] text-emerald-700 shrink-0"></span>
+  </div>
+ </div>
+ <div id="ps-out" class="ps"></div>
+</section>
+</main>
+<footer class="np mt-auto border-t border-sand bg-white/70 py-4 px-4">
+ <div class="max-w-5xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-2 text-xs text-cocoa-400">
+  <p>Dibuat oleh <strong class="text-cocoa-700">S. Yossy Fadilla</strong> • Untuk mendampingi persiapan persalinan Ibu.</p>
+  <div class="flex items-center gap-3"><span>Data tersimpan lokal di browser.</span><button type="button" id="b-adm" class="px-2.5 py-1 rounded-full bg-cream border border-sand text-cocoa-600 font-semibold">🔒 Admin</button></div>
+ </div>
+</footer>
+<!-- Modals -->
+<div id="m-rst" class="np fixed inset-0 z-50 hidden items-center justify-center p-4 bg-black/40"><div class="bg-white rounded-3xl p-6 max-w-sm w-full text-center"><h3 class="font-display font-extrabold text-lg mb-2">Kosongkan Semua Isian?</h3><p class="text-sm text-cocoa-500 mb-5">Semua centang dan teks akan dihapus.</p><div class="flex justify-center gap-2"><button type="button" id="b-crst" class="px-4 py-2 rounded-xl bg-cream border border-sand text-sm">Batal</button><button type="button" id="b-okrst" class="px-5 py-2 rounded-xl bg-blush-500 text-white font-bold text-sm">Ya, Hapus</button></div></div></div>
+<div id="m-pin" class="np fixed inset-0 z-50 hidden items-center justify-center p-4 bg-black/45"><div class="bg-white rounded-3xl p-6 max-w-xs w-full text-center"><h3 class="font-display font-extrabold text-lg mb-1">Akses Khusus Admin</h3><p class="text-xs text-cocoa-500 mb-3">Masukkan PIN untuk melihat rekap &amp; pengaturan.</p><input type="password" id="pin-in" class="inp text-center font-bold tracking-widest mb-2" placeholder="••••••"><p id="pin-err" class="hidden text-xs text-rose-500 font-bold mb-2">PIN salah.</p><div class="flex justify-center gap-2 mt-2"><button type="button" id="b-cpin" class="px-4 py-2 rounded-xl bg-cream border border-sand text-xs">Batal</button><button type="button" id="b-okpin" class="px-5 py-2 rounded-xl bg-sage-500 text-white text-xs font-bold">Masuk</button></div></div></div>
+<div id="m-adm" class="np fixed inset-0 z-50 hidden items-center justify-center p-3 bg-black/45"><div class="bg-white rounded-3xl max-w-4xl w-full max-h-[90vh] flex flex-col overflow-hidden"><div class="p-4 border-b border-sand bg-sage-50 flex flex-wrap justify-between items-center gap-2"><div><h3 class="font-display font-extrabold text-base">Rekap Pengisian Ibu (Admin)</h3><p id="ad-cnt" class="text-xs text-cocoa-500">0 data</p></div><div class="flex gap-2"><button type="button" id="b-csv" class="px-3.5 py-2 rounded-xl bg-sage-500 text-white text-xs font-bold">Download Excel (.csv)</button><button type="button" id="b-cadm" class="px-3 py-1.5 rounded-xl bg-white border border-sand text-xs font-bold">✕</button></div></div><div class="p-4 overflow-auto space-y-3"><div class="grid sm:grid-cols-2 gap-2.5 bg-cream/60 border border-sand rounded-xl p-3 text-xs"><div class="flex gap-2 items-center"><input id="ad-gf" class="inp py-1.5 text-xs" placeholder="Tempel link Google Form bukti PDF..."><button type="button" id="b-sgf" class="shrink-0 px-3 py-1.5 rounded-lg bg-sage-500 text-white font-bold">Simpan Link</button></div><div class="flex items-center justify-end gap-2"><input id="ad-np" class="border border-sand rounded-lg px-2 py-1.5 w-28" placeholder="PIN baru"><button type="button" id="b-snp" class="px-3 py-1.5 rounded-lg bg-blush-100 text-blush-500 font-bold">Ubah PIN</button></div></div><input id="ad-q" class="inp sm:max-w-xs" placeholder="Cari nama ibu / suami..."><div class="overflow-x-auto border border-sand rounded-xl"><table class="w-full text-left text-xs min-w-[620px]"><thead class="bg-cream border-b border-sand font-bold"><tr><th class="p-2.5">Status</th><th class="p-2.5">Waktu</th><th class="p-2.5">Nama Ibu</th><th class="p-2.5">Suami</th><th class="p-2.5">No. HP</th><th class="p-2.5">Tempat</th><th class="p-2.5">Tas</th><th class="p-2.5 text-right">Aksi</th></tr></thead><tbody id="ad-tb" class="divide-y divide-sand/60"></tbody></table></div></div></div></div>
+<div id="tst" class="np fixed bottom-5 left-1/2 -translate-x-1/2 z-50 pointer-events-none opacity-0 transition bg-cocoa-800 text-white px-4 py-2 rounded-full text-xs font-semibold"></div>
+<script>
+const SK='ebp_v2',SUBK='ebp_sub_v1',PINK='ebp_pin_v2',GFK='ebp_gf_v1';
+const DEFAULT_GFORM_URL=''; // Opsional: tempel link Google Form pengumpulan PDF di sini atau lewat Panel Admin
+const STEPS=['Identitas','Rencana Utama','Tas Persiapan','Posisi & Nyeri','Kelahiran','Darurat','Postpartum'];
+const S1_TOP=[['tempatPelayanan','Tempat Pelayanan Kesehatan','text','PMB / Puskesmas / RS'],['tanggalPengkajian','Hari & Tanggal Pengisian','text','Senin, 21 Des 2026'],['pukulPengkajian','Pukul','time',''],['bidanPengkaji','Bidan yang Mendampingi','text','Nama bidan'],['yangMerencanakan','Pihak yang Merencanakan','text','Ibu & Suami'],['pendampingNama','Nama Pendamping Utama','text','Nama pendamping']];
+const S1_PERS=[['nama','Nama Lengkap','text',2],['tglLahir','Tanggal Lahir','date',1],['umur','Umur','text',1],['suku','Suku','text',1],['agama','Agama','text',1],['pendidikan','Pendidikan Terakhir','text',1],['pekerjaan','Pekerjaan','text',1],['jl','Alamat Rumah (Jalan)','text',2],['no','No. / RT / RW','text',1],['kel','Kelurahan / Desa','text',1],['kec','Kecamatan','text',1],['kab','Kabupaten / Kota','text',1],['kodepos','Kode Pos','text',1],['hp','No. HP / WhatsApp','tel',1],['email','Email (jika ada)','email',2]];
+const G={
+ s2:[
+  {id:'tempatLahir',sec:'RENCANA PERSALINAN',t:'Di mana Ibu ingin melahirkan?',o:['Rumah.','Puskesmas.','Praktik Mandiri Bidan (PMB).','Klinik Pratama.','Rumah Sakit.']},
+  {id:'penolong',t:'Siapa yang Ibu harapkan menolong persalinan?',o:['Bidan.','Dokter umum.','Dokter Spesialis Kebidanan (SpOG).'],x:[['penolong_nama','Nama bidan/dokter (opsional)']]},
+  {id:'caraHubungi',t:'Bagaimana cara Ibu menghubungi penolong saat mulai merasakan tanda melahirkan?',o:['Menghubungi lewat telepon/WA.','Datang langsung ke tempat bersalin.','Meminta penolong persalinan datang ke rumah.']},
+  {id:'transportasi',t:'Kendaraan yang disiapkan menuju tempat bersalin:',o:['Jalan kaki.','Sepeda motor.','Angkutan umum.','Mobil pribadi.']},
+  {id:'pendamping',sec:'Pendamping Persalinan',t:'Siapa yang Ibu ingin temani selama proses persalinan?',o:['Suami.','Keluarga.','Anak.','Teman dekat.'],x:[['pendamping_lain','Pendamping lainnya (sebutkan)']]},
+  {id:'biaya',sec:'Biaya Persalinan',t:'Rencana pembayaran biaya persalinan:',o:['Membayar tunai (cash) sekaligus setelah melahirkan dari uang tabungan.','Membayar dari Tabungan Persalinan (Tabulin) yang dikumpulkan sejak hamil.','Membayar dengan cara mencicil / mengangsur bertahap ke tempat bersalin (isi detail di bawah).','Menggunakan BPJS Kesehatan / JKN.'],x:[['biaya_bulan','Lama cicilan (bulan)'],['biaya_kali','Jumlah pembayaran (kali)'],['biaya_jaminan','Jaminan (jika ada)'],['biaya_lain','Asuransi / cara lain']]},
+  {id:'penjaga',sec:'Penjaga Keluarga di Rumah',t:'Siapa yang menjaga keluarga/anak di rumah saat Ibu melahirkan?',o:['Suami.','Orang tua / mertua.','Saudara.','Teman.','Tetangga.'],x:[['jumlah_anak','Jumlah anak di rumah'],['penjaga_lain','Orang lain yang menjaga']]}
+ ],
+ s3:[
+  {id:'dok',sec:'Dokumen Persalinan',t:'Dokumen yang perlu disiapkan:',o:['Fotocopy KTP Suami Istri (1).','Fotocopy BPJS Kesehatan (1).','Fotocopy Buku Nikah (1).','Fotocopy Kartu Keluarga (1).','Matrai 10.000 (1).']},
+  {id:'tasIbu',t:'Perlengkapan untuk Ibu (Tas Ibu):',o:['Baju kemeja / atasan kancing depan (1).','Kain / samping sarung (2).','Samping panjang (2).','Celana dalam (2).','Pembalut / pampers dewasa (3).','Pakaian ganti pulang (1).','Handuk pribadi.','Sabun & alat mandi.','Shampoo.','Sikat gigi.','Pasta gigi.','Kosmetik.','Parfum.'],x:[['tasIbu_lain','Barang ibu lainnya']]},
+  {id:'tasBayi',t:'Perlengkapan untuk Bayi (Tas Bayi):',o:['Baju bayi panjang & pendek (3).','Popok bayi / popok kain (5).','Bedong / pernel (5).','Selimut bayi.','Topi bayi.','Sarung tangan dan kaki bayi.','Handuk pribadi & waslap.','Tisu basah & kering.','Sabun bayi.','Shampoo bayi.','Minyak kayu putih/minyak telon.','Baby oil.','Sisir bayi.','Pampers.'],x:[['tasBayi_lain','Barang bayi lainnya']]}
+ ],
+ s4:[
+  {id:'fasilitas',sec:'Suasana Ruang Bersalin',t:'Selama proses persalinan, saya merasa nyaman jika:',o:['Mendengarkan musik / audio relaksasi pilihan sendiri.','Lampu ruangan diredupkan.','Memakai pakaian pribadi sendiri.','Mengambil foto kenangan.','Mengambil video kenangan.']},
+  {id:'perizinan',sec:'Kenyamanan & Kebebasan di Ruang Bersalin',t:'Harapan saya selama berada di ruang bersalin:',o:['Masuk ke ruang bersalin sejak pembukaan mulai aktif.','Ditemani pendamping pilihan selama persalinan.','Hanya tim penolong & tamu pilihan yang berada di ruangan.','Diizinkan mendokumentasikan momen (HP/kamera).','Boleh makan & minum ringan bila lapar atau haus.','Boleh berjalan santai di sekitar ruang bersalin.']},
+  {id:'intervensi',sec:'Tindakan Medis',t:'Harapan saya terkait jalannya persalinan:',o:['Persalinan normal alami tanpa tindakan tambahan (kecuali diperlukan secara medis).','Tanpa obat perangsang/induksi sebelum waktunya (kecuali diperlukan secara medis).','Mendiskusikan persalinan sesar dengan dokter bila diperlukan atau saya tidak kuat menahan nyeri.']},
+  {id:'posisi',sec:'Posisi Melahirkan',t:'Posisi melahirkan yang ingin saya coba:',o:['Setengah berbaring atau setengah duduk.','Jongkok.','Miring ke samping.','Berdiri.','Mengikuti posisi paling nyaman saat itu.']},
+  {id:'painRelief',sec:'Pereda Nyeri',t:'Cara meredakan nyeri yang ingin saya coba:',o:['Akupresur (pijat titik tekan tertentu).','Pengaturan pernapasan tenang.','Kompres hangat.','Pijat lembut di punggung/pinggang.','Audio / musik relaksasi pilihan sendiri.','Bantuan obat pereda nyeri (dikonsultasikan dengan dokter SpOG).','Jangan tawarkan saya metode pengurangan nyeri; saya akan memintanya jika saya membutuhkannya.'],x:[['painRelief_lain','Cara nyaman lainnya']]},
+  {id:'obatNyeri',t:'Jika diperlukan bantuan obat pereda nyeri (dikonsultasikan dengan dokter SpOG):',o:['Obat bius lokal / epidural / spinal (dikonsultasikan dengan dokter SpOG).','Obat pereda nyeri melalui suntikan / infus (dikonsultasikan dengan dokter SpOG).']}
+ ],
+ s5:[
+  {id:'vagSel',sec:'Saat Kelahiran Normal',t:'Selama proses bayi lahir, saya ingin:',o:['Melihat proses kelahiran menggunakan cermin.','Menyentuh kepala bayi saat mulai terlihat di jalan lahir.','Suasana ruangan setenang mungkin.','Menghindari sayatan jalan lahir (episiotomi) kecuali diperlukan medis.','Pendamping ikut memberi dukungan dekat di sisi Ibu.']},
+  {id:'vagSet',sec:'Jam Pertama Setelah Bayi Lahir',t:'Setelah bayi lahir, saya berharap:',o:['Tali pusat tidak langsung dipotong (ditunggu sampai berhenti berdenyut).','Kontak kulit ke kulit (bayi diletakkan langsung di dada Ibu tanpa baju).','Inisiasi Menyusu Dini (IMD) pada 1 jam pertama setelah lahir.','Ibu/suami mendapat penjelasan sebelum salep mata dan suntikan vitamin K1 diberikan kepada bayi.','Rawat gabung satu ruangan bersama bayi saya.']},
+  {id:'tali',sec:'Perawatan Tali Pusat Bayi',t:'Pilihan Ibu terkait perawatan dasar tali pusat bayi:',o:['Perawatan tali pusat bersih dan kering (tanpa dibubuhi ramuan/bedak).','Dibiarkan terbuka agar cepat kering dan puput.','Dibungkus kasa steril kering (bila diperlukan).']}
+ ],
+ s6:[
+  {id:'kep1',sec:'KEGAWATDARURATAN',t:'Pengambil keputusan utama dalam keluarga:',o:['Suami.','Orang tua / mertua.','Anak.','Keluarga lainnya.'],x:[['kep1_cara','Cara menghubungi'],['kep1_hp','No. HP / WA']]},
+  {id:'kep2',t:'Pengambil keputusan cadangan:',o:['Suami.','Orang tua / mertua.','Anak.','Keluarga lainnya.','Bidan atau penolong persalinan.'],x:[['kep2_lain','Sebutkan lainnya'],['kep2_cara','Cara menghubungi'],['kep2_hp','No. HP / WA']]},
+  {id:'rujukan',t:'Jika sewaktu-waktu diperlukan rujukan ke:',o:['Klinik Pratama.','Rumah Sakit.'],x:[['rujukan_rs','Nama RS / Klinik tujuan rujukan']]},
+  {id:'donor',t:'Jika diperlukan donor darah, pendonor siaga saya:',o:['Suami.','Keluarga.','Anak.'],x:[['donor_lain','Pendonor lainnya'],['donor_hp','No. Telp Pendonor']]},
+  {id:'biayaD',t:'Rencana pembayaran bila terjadi kegawatdaruratan:',o:['Membayar tunai (cash) dari uang tabungan.','Membayar dari Tabungan Persalinan (Tabulin).','Membayar dengan cara mencicil / mengangsur bertahap.','Menggunakan BPJS Kesehatan / JKN.'],x:[['biayaD_lain','Keterangan tambahan']]}
+ ],
+ s7:[
+  {id:'post',sec:'Rawat Gabung Setelah Melahirkan',t:'Pilihan perawatan Ibu dan bayi setelah melahirkan:',o:['Setiap tindakan pada bayi dijelaskan & atas persetujuan saya.','Rawat gabung satu ruangan penuh (1 x 24 jam) bersama bayi.','Rawat gabung selama Ibu dalam keadaan terjaga/siap.','Dirawat di ruang terpisah sementara jika Ibu butuh istirahat medis.','Akan saya putuskan nanti tergantung dari yang saya rasakan saat itu.']},
+  {id:'makan',sec:'Rencana ASI Eksklusif',t:'Komitmen menyusui untuk si kecil:',o:['Berkomitmen memberikan ASI Eksklusif selama 0–6 bulan penuh.','Meminta pendampingan konselor laktasi/bidan bila menemui kendala menyusui.']}
+ ]
+};
+const AFF=[
+ 'Tubuhku kuat, lembut, dan tahu cara melahirkan bayiku dengan tenang.',
+ 'Setiap kontraksi adalah pelukan yang membawaku lebih dekat pada si kecil.',
+ 'Aku tidak sendirian — suami, keluarga, dan tenaga kesehatan siap mendampingiku.',
+ 'Aku berhak merasa tenang, didengar, dan didukung sepanjang proses melahirkan.',
+ 'Tarik napas pelan, hembuskan cemas — aku dan bayiku sedang bekerja sama dengan hebat.',
+ 'Apa pun jalannya persalinanku nanti, aku tetap ibu yang luar biasa bagi bayiku.'
+];
+const EDU=[
+ {c:'tanda',b:'Tanda Siap Lahir',t:'Tanda-Tanda Si Kecil Sudah Siap Lahir',l:['<b>Kontraksi (mules) makin teratur dan kuat</b> — menjalar dari perut ke pinggang, berlangsung sekitar 40–60 detik dengan jarak makin dekat (misalnya tiap 5 menit sekali).','<b>Keluar lendir bercampur darah dari jalan lahir</b> — menandakan leher rahim mulai melunak dan membuka.','<b>Keluar cairan ketuban</b> — terasa mengalir hangat dan tidak bisa ditahan. Segera hubungi bidan atau dokter bila ketuban sudah pecah.']},
+ {c:'tanda',b:'Waspada • Segera Periksa',t:'Tanda Bahaya pada Ibu Hamil',l:['<b>Perdarahan dari jalan lahir (vagina).</b>','<b>Mual dan muntah terus-menerus</b> atau tidak mau makan.','<b>Demam tinggi</b>, karena dapat menandakan adanya infeksi.','<b>Gerakan janin kurang aktif atau berhenti</b> (jika dalam 2 jam janin bergerak kurang dari 10 kali).','<b>Bengkak pada tangan, kaki, atau wajah</b> yang disertai pusing kepala, pandangan kabur, nyeri ulu hati, atau kejang.','<b>Air ketuban pecah sebelum waktunya.</b>']},
+ {c:'posisi',b:'Posisi Melahirkan',t:'Pilihan Posisi Nyaman Saat Melahirkan',l:['<b>Berdiri atau berjalan santai</b> — membantu bayi turun ke panggul.','<b>Jongkok</b> — membantu membuka rongga panggul lebih lebar sehingga proses mengejan lebih terbantu.','<b>Setengah duduk</b> — nyaman untuk beristirahat di sela kontraksi sambil tetap melihat wajah pendamping.','<b>Miring ke samping</b> — membantu meringankan pegal punggung dan memberi waktu Ibu bernapas lega.']},
+ {c:'posisi',b:'Pereda Nyeri Alami & Medis',t:'Cara Membuat Rasa Mulas Lebih Nyaman',l:['<b>Kompres hangat</b> untuk membantu merelaksasi otot yang tegang.','<b>Pengaturan napas tenang</b>, mandi air hangat, akupresur, dan audio relaksasi pilihan Ibu.','<b>Bantuan obat pereda nyeri</b> bila Ibu membutuhkannya (<b>dikonsultasikan terlebih dahulu dengan dokter SpOG</b>).']},
+ {c:'jam1',ord:true,b:'Urutan Jam Pertama',t:'Alur Perawatan Bayi pada Jam Pertama Setelah Lahir',l:['<b>Kontak kulit ke kulit:</b> segera setelah lahir, bayi diletakkan langsung di dada Ibu tanpa penghalang pakaian agar tubuh bayi tetap hangat dan merasa aman.','<b>Inisiasi Menyusu Dini (IMD):</b> bayi diberi kesempatan mencari dan menyusu sendiri pada payudara Ibu dalam satu jam pertama setelah lahir.','<b>Pemberian salep mata:</b> dioleskan pada kedua mata bayi baru lahir setelah IMD untuk membantu mencegah infeksi mata.','<b>Suntikan Vitamin K1:</b> diberikan kepada bayi baru lahir sebagai bagian dari perawatan neonatal esensial untuk membantu mencegah perdarahan.']},
+ {c:'jam1',b:'Diskusi Bersama Bidan',t:'Hal yang Perlu Dibahas dengan Bidan Sebelum Lahiran',l:['Ibu tetap boleh <b>makan dan minum ringan</b> bila kehamilan tanpa risiko khusus agar tenaga tetap terjaga.','<b>Sayatan jalan lahir (episiotomi)</b> tidak dilakukan secara rutin, hanya bila benar-benar diperlukan demi keselamatan bayi.','<b>Penundaan mandi pertama</b> bayi dianjurkan hingga 24 jam setelah lahir (minimal 6 jam) agar bayi tidak kedinginan.']},
+ {c:'pasca',b:'Perawatan Dasar (Buku KIA)',t:'Perawatan Tali Pusat Bayi di Rumah',l:['<b>Selalu cuci tangan</b> dengan sabun dan air bersih mengalir sebelum dan sesudah memegang bayi.','<b>Hindari memberikan apa pun</b> seperti bedak, antiseptik, atau bahan lain pada tali pusat.','<b>Rawat tali pusat terbuka dan kering</b> (tidak dibungkus, jaga agar tidak lembap, dan pilih pakaian longgar berbahan katun).','<b>Bila kotor atau basah</b>, bersihkan dengan air bersih lalu keringkan perlahan dengan kain bersih.','<b>Biarkan lepas dengan sendirinya;</b> segera bawa bayi ke dokter atau fasilitas kesehatan terdekat bila muncul tanda infeksi.']},
+ {c:'pasca',b:'Nutrisi Terbaik 0–6 Bulan',t:'Rawat Gabung &amp; ASI Eksklusif (0–6 Bulan)',l:['<b>Rawat gabung:</b> Ibu dan bayi tidur dalam satu ruangan yang sama agar lebih mudah menyusui kapan saja dan mempererat ikatan batin.','<b>ASI Eksklusif selama 6 bulan:</b> bayi hanya diberi ASI saja tanpa tambahan air putih atau cairan lainnya.','<b>Menyusui sesering mungkin:</b> pada hari pertama bayi menyusu 5–12 kali dalam 24 jam, selanjutnya rata-rata 8–12 kali sehari sesuai kebutuhan bayi.','<b>Posisi dan pelekatan benar:</b> mulut bayi terbuka lebar, dagu menempel pada payudara, dan bibir bawah memutar keluar.']}
+];
+const esc=v=>String(v??'').replace(/[&<>"']/g,m=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m]));
+let st=(()=>{try{return Object.assign({v:'home',s:0,f:{},c:{},ai:0,fav:[],u:''},JSON.parse(localStorage.getItem(SK)||'{}'))}catch(e){return{v:'home',s:0,f:{},c:{},ai:0,fav:[],u:''}}})();
+const save=()=>{st.u=new Date().toLocaleString('id-ID');try{localStorage.setItem(SK,JSON.stringify(st))}catch(e){}prog()};
+const toast=m=>{const t=document.getElementById('tst');t.textContent=m;t.style.opacity=1;clearTimeout(t._x);t._x=setTimeout(()=>t.style.opacity=0,2000)};
+const isC=(g,o)=>Array.isArray(st.c[g])&&st.c[g].includes(o);
+const bagPct=()=>{const i=G.s3[1].o,b=G.s3[2].o,id=i.filter(x=>isC('tasIbu',x)).length,bd=b.filter(x=>isC('tasBayi',x)).length;return{id,il:i.length,bd,bl:b.length,ip:Math.round(id/i.length*100),bp:Math.round(bd/b.length*100),tp:Math.round((id+bd)/(i.length+b.length)*100)}};
+const getGfUrl=()=>{try{return (localStorage.getItem(GFK)||DEFAULT_GFORM_URL||'').trim()}catch(e){return DEFAULT_GFORM_URL}};
+function syncGfBtn(){const u=getGfUrl(),b=document.getElementById('b-gform');if(u&&/^https?:\/\//i.test(u)){b.href=u;b.classList.remove('hidden')}else b.classList.add('hidden')}
+function syncPdfSt(){const b=document.getElementById('pdf-status'),t=document.getElementById('pdf-status-w');if(!b||!t)return;if(st.pdfAt){b.classList.remove('hidden');t.textContent=st.pdfAt}else b.classList.add('hidden')}
+function nav(v){st.v=v;document.querySelectorAll('.vp').forEach(e=>e.classList.toggle('on',e.id==='v-'+v));document.querySelectorAll('.nv').forEach(b=>{const a=b.dataset.nav===v;b.className='nv px-3 py-1.5 rounded-full '+(a?'bg-sage-500 text-white':'text-cocoa-600')});if(v==='prev'){rPdf();syncGfBtn();syncPdfSt()}window.scrollTo({top:0,behavior:'smooth'})}
+function goS(i){st.s=Math.max(0,Math.min(6,i));document.querySelectorAll('.sp').forEach(e=>e.classList.toggle('on',+e.dataset.step===st.s));document.getElementById('st-bar').style.width=Math.round((st.s+1)/7*100)+'%';document.getElementById('st-lbl').textContent=`Tahap ${st.s+1} dari 7: ${STEPS[st.s]}`;document.getElementById('b-prev').disabled=st.s===0;document.getElementById('b-next').textContent=st.s===6?'Lihat PDF / Cetak →':'Selanjutnya →';rPills();save();window.scrollTo({top:0,behavior:'smooth'})}
+function rPills(){document.getElementById('st-pills').innerHTML=STEPS.map((n,i)=>{const a=i===st.s,d=i<st.s;return`<button type="button" data-sp="${i}" class="shrink-0 whitespace-nowrap px-3 py-1 rounded-full text-xs font-semibold ${a?'bg-sage-500 text-white':d?'bg-sage-100 text-sage-700':'bg-cream text-cocoa-500'}">${d?'✓ ':''}${i+1}. ${n}</button>`}).join('');document.querySelectorAll('[data-sp]').forEach(b=>b.onclick=()=>goS(+b.dataset.sp))}
+function rS1(){
+ document.getElementById('s1-top').innerHTML=S1_TOP.map(([k,l,t,p])=>`<div class="min-w-0 overflow-hidden"><label class="block text-xs font-semibold mb-1.5">${l}</label><input type="${t}" data-f="${k}" value="${esc(st.f[k]||'')}" class="inp" placeholder="${p}"></div>`).join('');
+ const pers=p=>S1_PERS.map(([k,l,t,sp])=>`<div class="${sp===2?'sm:col-span-2':''} min-w-0 overflow-hidden"><label class="block text-[11px] font-semibold mb-1.5">${l}</label><input type="${t}" data-f="${p}_${k}" value="${esc(st.f[p+'_'+k]||'')}" class="inp"></div>`).join('');
+ document.getElementById('s1-ibu').innerHTML=pers('ibu');document.getElementById('s1-suami').innerHTML=pers('suami');
+ document.querySelectorAll('[data-f]').forEach(i=>{i.value=st.f[i.dataset.f]||'';i.oninput=()=>{st.f[i.dataset.f]=i.value;save()}});
+}
+function rGroups(){
+ ['s2','s3','s4','s5','s6','s7'].forEach(sk=>{
+  const el=document.getElementById('g-'+sk);
+  el.innerHTML=G[sk].map(g=>`<div class="min-w-0 overflow-hidden rounded-2xl bg-cream/60 border border-sand p-4 sm:p-5">${g.sec?`<div class="inline-block px-2.5 py-0.5 rounded bg-sage-100 text-sage-700 text-[11px] font-extrabold uppercase mb-2">${g.sec}</div>`:''}<div class="flex flex-wrap justify-between items-center gap-2 mb-3"><h3 class="font-display font-bold text-sm sm:text-base min-w-0 break-words">${g.t}</h3>${g.o.length>=5?`<div class="flex gap-1.5 shrink-0"><button type="button" data-all="${g.id}" class="px-2.5 py-1 rounded-lg bg-white border border-sand text-[10px] font-bold text-sage-600">Pilih Semua</button><button type="button" data-clr="${g.id}" class="px-2.5 py-1 rounded-lg bg-white border border-sand text-[10px] text-cocoa-400">Hapus</button></div>`:''}</div><div class="grid grid-cols-1 ${g.o.length>6?'sm:grid-cols-2 lg:grid-cols-3':g.o.length>=4?'sm:grid-cols-2':''} gap-2.5">${g.o.map(o=>{const ch=isC(g.id,o);return`<button type="button" data-g="${g.id}" data-o="${esc(o)}" class="cc ${ch?'sel':''} w-full min-w-0 text-left rounded-xl border border-sand bg-white px-3 py-2.5 flex items-start gap-2.5"><span class="cb w-4 h-4 min-w-[16px] shrink-0 rounded border-2 border-sage-200 flex items-center justify-center mt-0.5 text-[10px] font-bold">${ch?'✓':''}</span><span class="text-xs sm:text-sm font-medium min-w-0 break-words leading-snug">${o}</span></button>`}).join('')}</div>${(g.x||[]).length?`<div class="grid grid-cols-1 sm:grid-cols-2 gap-3 mt-3.5 pt-3 border-t border-sand/60">${g.x.map(([k,l])=>`<div class="min-w-0"><label class="block text-[11px] font-medium text-cocoa-500 mb-1">${l}</label><input type="text" data-f="${k}" value="${esc(st.f[k]||'')}" class="inp"></div>`).join('')}</div>`:''}</div>`).join('');
+  el.querySelectorAll('[data-g]').forEach(b=>b.onclick=()=>{const g=b.dataset.g,o=b.dataset.o;st.c[g]=st.c[g]||[];const i=st.c[g].indexOf(o);i>=0?st.c[g].splice(i,1):st.c[g].push(o);save();rGroups();rPills()});
+  el.querySelectorAll('[data-all]').forEach(b=>b.onclick=()=>{const grp=G[sk].find(x=>x.id===b.dataset.all);st.c[grp.id]=[...grp.o];save();rGroups();rPills();toast('Semua dicentang')});
+  el.querySelectorAll('[data-clr]').forEach(b=>b.onclick=()=>{st.c[b.dataset.clr]=[];save();rGroups();rPills()});
+  el.querySelectorAll('[data-f]').forEach(i=>i.oninput=()=>{st.f[i.dataset.f]=i.value;save()});
+ });
+}
+function prog(){
+ const p=bagPct();
+ document.getElementById('bi-p').textContent=`${p.id}/${p.il} (${p.ip}%)`;document.getElementById('bi-b').style.width=p.ip+'%';
+ document.getElementById('bb-p').textContent=`${p.bd}/${p.bl} (${p.bp}%)`;document.getElementById('bb-b').style.width=p.bp+'%';
+ document.getElementById('bag-mini').textContent=`Tas: ${p.tp}% siap`;
+ const tc=Object.values(st.c).reduce((a,b)=>a+(Array.isArray(b)?b.length:0),0),tf=Object.values(st.f).filter(v=>String(v||'').trim()).length;
+ const hb=document.getElementById('hm-prog');if(tc||tf){hb.classList.remove('hidden');document.getElementById('hm-pt').textContent=`Halo${st.f.ibu_nama?', '+st.f.ibu_nama:' Ibu'} — draf tersimpan`;document.getElementById('hm-ps').textContent=`${tc} pilihan dicentang • Tas siap ${p.tp}%`}else hb.classList.add('hidden');
+}
+function rAff(){const t=AFF[st.ai%AFF.length],f=st.fav.includes(t);document.getElementById('af-t').textContent=`“${t}”`;document.getElementById('af-f').textContent=f?'♥ Tersimpan':'♡ Simpan';const c=document.getElementById('af-c');if(st.fav.length){c.classList.remove('hidden');c.textContent=st.fav.length+' favorit'}else c.classList.add('hidden')}
+let ef='all';
+function rEdu(){document.getElementById('ed-ls').innerHTML=(ef==='all'?EDU:EDU.filter(x=>x.c===ef)).map((x,i)=>`<article class="acc ${i===0?'open':''} bg-cream/60 rounded-2xl border border-sand overflow-hidden"><button type="button" class="w-full p-4 flex justify-between items-center gap-3 text-left"><div class="min-w-0"><span class="inline-block px-2 py-0.5 rounded-full bg-sage-100 text-sage-700 text-[10px] font-bold uppercase mb-1">${x.b}</span><h3 class="font-display font-bold text-sm sm:text-base text-cocoa-800 leading-snug">${x.t}</h3></div><span class="ch transition-transform shrink-0 text-cocoa-500">▾</span></button><div class="ac">${x.ord?`<ol class="list-decimal pl-9 pr-5 pb-4 pt-3 space-y-2.5 text-sm text-cocoa-600 leading-relaxed border-t border-sand/60">${x.l.map(z=>`<li>${z}</li>`).join('')}</ol>`:`<ul class="list-disc pl-8 pr-5 pb-4 pt-3 space-y-2 text-sm text-cocoa-600 leading-relaxed border-t border-sand/60">${x.l.map(z=>`<li>${z}</li>`).join('')}</ul>`}</div></article>`).join('');document.querySelectorAll('#ed-ls button').forEach(b=>b.onclick=()=>b.closest('.acc').classList.toggle('open'))}
+const pfR=(l,k)=>`<div class="pr"><span class="pl">${l}</span>:<span class="pv">${esc(st.f[k]||'')||'&nbsp;'}</span></div>`;
+const pfC=(id,o,cols=2)=>`<div class="${cols===3?'pg3':cols===1?'space-y-1':'pg2'}">${o.map(x=>{const on=isC(id,x);return`<div class="pk"><span class="px ${on?'on':''}">${on?'✓':''}</span><span>${esc(x)}</span></div>`}).join('')}</div>`;
+function rPdf(){
+ document.getElementById('ps-out').innerHTML=`<div style="border-bottom:2.5px solid #5E8B7E;padding-bottom:8px;margin-bottom:10px;display:flex;justify-content:space-between;align-items:center"><div><div style="font-size:10px;font-weight:700;color:#5E8B7E;text-transform:uppercase">Asuhan Persalinan &amp; Bayi Baru Lahir</div><h2 style="font-family:Nunito,sans-serif;font-size:19px;font-weight:800;color:#2D4F45;margin:0">FORM RENCANA PERSALINAN (BIRTH PLAN)</h2></div><div style="background:#FDEEE9;padding:5px 9px;border-radius:8px;font-size:10px;color:#8C4736;font-weight:600">☑ sesuai pilihan Ibu</div></div>
+ <div class="psec"><div class="ph">Data Pengkajian</div><div class="pb pg2"><div>${pfR('Tempat pelayanan','tempatPelayanan')}${pfR('Hari / tgl pengisian','tanggalPengkajian')}${pfR('Pukul','pukulPengkajian')}</div><div>${pfR('Bidan pendamping','bidanPengkaji')}${pfR('Yang merencanakan','yangMerencanakan')}${pfR('Pendamping utama','pendampingNama')}</div></div></div>
+ <div class="psec"><div class="ph b">Identitas Ibu &amp; Suami</div><div class="pb pg2"><div><b style="font-size:10.5px;color:#8C4736">IBU</b>${pfR('Nama','ibu_nama')}${pfR('Tgl Lahir','ibu_tglLahir')}${pfR('Umur','ibu_umur')}${pfR('No. HP','ibu_hp')}${pfR('Alamat','ibu_jl')}</div><div><b style="font-size:10.5px;color:#2D4F45">SUAMI</b>${pfR('Nama','suami_nama')}${pfR('Tgl Lahir','suami_tglLahir')}${pfR('Umur','suami_umur')}${pfR('No. HP','suami_hp')}${pfR('Alamat','suami_jl')}</div></div><div style="padding:5px 10px;border-top:1px dashed #D9CFC7;font-size:11px"><b>Jarak ke faskes terdekat:</b> ${esc(st.f.jarak_km||'…')} km / ${esc(st.f.jarak_jam||'…')} jam ${esc(st.f.jarak_menit||'…')} menit</div></div>
+ ${['s2','s3','s4','s5','s6','s7'].map(sk=>`<div class="psec"><div class="ph ${sk==='s3'||sk==='s6'?'b':''}">${{s2:'Rencana Persalinan & Dukungan',s3:'Dokumen & Tas Persiapan',s4:'Suasana, Posisi & Pereda Nyeri',s5:'Kelahiran Normal, Jam Pertama & Perawatan Tali Pusat',s6:'Kegawatdaruratan',s7:'Postpartum, Rawat Gabung & ASI Eksklusif'}[sk]}</div><div class="pb space-y-2">${G[sk].map(g=>`<div><b style="font-size:11px">${g.t}</b>${pfC(g.id,g.o,g.o.length>6?3:2)}</div>`).join('')}</div></div>`).join('')}
+ <div style="margin-top:16px;display:grid;grid-template-columns:repeat(3,1fr);gap:14px;text-align:center;font-size:11px"><div>Ibu<div style="height:40px;border-bottom:1px solid #9E928B;margin:0 8px 3px"></div><b>${esc(st.f.ibu_nama||'( ................. )')}</b></div><div>Suami/Pendamping<div style="height:40px;border-bottom:1px solid #9E928B;margin:0 8px 3px"></div><b>${esc(st.f.suami_nama||'( ................. )')}</b></div><div>Bidan Pendamping<div style="height:40px;border-bottom:1px solid #9E928B;margin:0 8px 3px"></div><b>${esc(st.f.bidanPengkaji||'( ................. )')}</b></div></div>`;
+}
+const getPin=()=>{try{return localStorage.getItem(PINK)||'625810'}catch(e){return'625810'}};
+const getSub=()=>{try{return JSON.parse(localStorage.getItem(SUBK)||'[]')}catch(e){return[]}};
+const setSub=a=>{try{localStorage.setItem(SUBK,JSON.stringify(a))}catch(e){}};
+function rAdm(){
+ const q=(document.getElementById('ad-q').value||'').toLowerCase(),all=getSub(),d=Object.keys(st.f).some(k=>st.f[k])||Object.values(st.c).some(a=>a.length);
+ document.getElementById('ad-gf').value=getGfUrl();
+ document.getElementById('ad-cnt').textContent=`${all.length} selesai${d?' • 1 sedang mengisi':''}`;
+ let rows=d?`<tr class="bg-amber-50"><td class="p-2.5 font-bold text-amber-700">● Sedang Mengisi (${st.s+1}/7)</td><td class="p-2.5">${esc(st.u)}</td><td class="p-2.5 font-bold">${esc(st.f.ibu_nama||'Belum isi nama')}</td><td class="p-2.5">${esc(st.f.suami_nama||'—')}</td><td class="p-2.5">${esc(st.f.ibu_hp||'—')}</td><td class="p-2.5">${esc((st.c.tempatLahir||[]).join(', ')||'—')}</td><td class="p-2.5">${bagPct().tp}%</td><td class="p-2.5 text-right text-cocoa-400">Draf</td></tr>`:'';
+ rows+=all.filter(x=>!q||`${x.f.ibu_nama} ${x.f.suami_nama}`.toLowerCase().includes(q)).map(x=>`<tr><td class="p-2.5 font-bold text-sage-700">✓ Selesai</td><td class="p-2.5">${esc(x.t)}</td><td class="p-2.5 font-bold">${esc(x.f.ibu_nama||'—')}</td><td class="p-2.5">${esc(x.f.suami_nama||'—')}</td><td class="p-2.5">${esc(x.f.ibu_hp||'—')}</td><td class="p-2.5">${esc((x.c.tempatLahir||[]).join(', ')||'—')}</td><td class="p-2.5">${x.p}%</td><td class="p-2.5 text-right"><button type="button" data-dl="${x.id}" class="text-rose-500 font-bold">Hapus</button></td></tr>`).join('');
+ document.getElementById('ad-tb').innerHTML=rows||'<tr><td colspan="8" class="p-6 text-center text-cocoa-400">Belum ada data.</td></tr>';
+ document.querySelectorAll('[data-dl]').forEach(b=>b.onclick=()=>{setSub(getSub().filter(x=>x.id!==b.dataset.dl));rAdm()});
+}
+function exCsv(){
+ const all=getSub().map(x=>({...x,st:'Selesai'}));
+ if(Object.keys(st.f).some(k=>st.f[k])||Object.values(st.c).some(a=>a.length))all.unshift({st:`Sedang Mengisi (${st.s+1}/7)`,t:st.u,p:bagPct().tp,f:st.f,c:st.c});
+ if(!all.length)return toast('Belum ada data');
+ const q=v=>`"${String(v??'').replace(/\r?\n/g,' ').replace(/"/g,'""')}"`;
+ const hd=['Status','Waktu','Nama Ibu','Tgl Lahir Ibu','Umur Ibu','No HP Ibu','Suami','No HP Suami','Tempat Bersalin','Penolong','Tas %','Dokumen','Tas Ibu','Tas Bayi','Posisi','Pereda Nyeri','Tali Pusat','Postpartum','ASI Eksklusif'];
+ const rw=all.map(x=>[x.st,x.t,x.f.ibu_nama,x.f.ibu_tglLahir,x.f.ibu_umur,x.f.ibu_hp,x.f.suami_nama,x.f.suami_hp,(x.c.tempatLahir||[]).join('; '),(x.c.penolong||[]).join('; '),x.p,(x.c.dok||[]).join('; '),(x.c.tasIbu||[]).join('; '),(x.c.tasBayi||[]).join('; '),(x.c.posisi||[]).join('; '),(x.c.painRelief||[]).join('; '),(x.c.tali||[]).join('; '),(x.c.post||[]).join('; '),(x.c.makan||[]).join('; ')].map(q).join(','));
+ const a=document.createElement('a');a.href=URL.createObjectURL(new Blob(['\uFEFF'+hd.map(q).join(',')+'\n'+rw.join('\n')],{type:'text/csv;charset=utf-8;'}));a.download='Rekap_EBirthPlan.csv';a.click();toast('Excel (.csv) diunduh');
+}
+document.addEventListener('DOMContentLoaded',()=>{
+ document.querySelectorAll('[data-nav]').forEach(b=>b.onclick=()=>nav(b.dataset.nav));
+ document.getElementById('b-prev').onclick=()=>goS(st.s-1);
+ document.getElementById('b-next').onclick=()=>st.s===6?nav('prev'):goS(st.s+1);
+ document.getElementById('b-cpy').onclick=()=>{['jl','no','kel','kec','kab','kodepos'].forEach(k=>st.f['suami_'+k]=st.f['ibu_'+k]||'');rS1();save();toast('Alamat disamakan')};
+ document.getElementById('b-samp').onclick=()=>{st.f={tempatPelayanan:'PMB Harapan Bunda',tanggalPengkajian:'Senin, 21 Des 2026',pukulPengkajian:'09:30',bidanPengkaji:'Bd. Siti Rahmawati',ibu_nama:'Aulia Putri',ibu_umur:'27 tahun',ibu_hp:'0812-3456-7890',suami_nama:'Rizky Pratama',suami_umur:'29 tahun',suami_hp:'0813-9876-5432',jarak_km:'3',jarak_jam:'0',jarak_menit:'15'};st.c={tempatLahir:['Praktik Mandiri Bidan (PMB).','Klinik Pratama.'],penolong:['Bidan.'],tasIbu:['Baju kemeja / atasan kancing depan (1).','Kain / samping sarung (2).'],tasBayi:['Baju bayi panjang & pendek (3).','Popok bayi / popok kain (5).'],posisi:['Miring ke samping.'],tali:['Perawatan tali pusat bersih dan kering (tanpa dibubuhi ramuan/bedak).'],makan:['Berkomitmen memberikan ASI Eksklusif selama 0–6 bulan penuh.']};rS1();rGroups();save();toast('Contoh diisi')};
+ document.getElementById('b-rst').onclick=()=>{document.getElementById('m-rst').classList.replace('hidden','flex')};
+ document.getElementById('b-crst').onclick=()=>{document.getElementById('m-rst').classList.replace('flex','hidden')};
+ document.getElementById('b-okrst').onclick=()=>{st={v:'form',s:0,f:{},c:{},ai:0,fav:[],u:''};rS1();rGroups();goS(0);save();document.getElementById('m-rst').classList.replace('flex','hidden');toast('Dikosongkan')};
+ document.getElementById('af-n').onclick=()=>{st.ai++;save();rAff()};
+ document.getElementById('af-f').onclick=()=>{const t=AFF[st.ai%AFF.length],i=st.fav.indexOf(t);i>=0?st.fav.splice(i,1):st.fav.push(t);save();rAff()};
+ document.querySelectorAll('[data-ef]').forEach(b=>b.onclick=()=>{ef=b.dataset.ef;document.querySelectorAll('.ef').forEach(x=>x.className='ef px-4 py-1.5 rounded-full text-xs '+(x===b?'font-bold bg-sage-500 text-white':'font-semibold bg-cream border border-sand'));rEdu()});
+ window.addEventListener('afterprint',()=>{st.pdfAt='Disimpan: '+new Date().toLocaleString('id-ID');save();syncPdfSt();toast('✅ PDF berhasil disimpan / diunduh!')});
+ document.getElementById('b-prt').onclick=()=>{rPdf();st.pdfAt='Diproses: '+new Date().toLocaleString('id-ID');save();syncPdfSt();toast('Membuka penyimpanan PDF…');window.print()};
+ document.getElementById('b-svsub').onclick=()=>{if(!st.f.ibu_nama)return toast('Isi Nama Ibu dulu di Tahap 1');const l=getSub();l.unshift({id:'s'+Date.now(),t:new Date().toLocaleString('id-ID'),p:bagPct().tp,f:JSON.parse(JSON.stringify(st.f)),c:JSON.parse(JSON.stringify(st.c))});setSub(l);toast('Data ibu tersimpan!')};
+ document.getElementById('b-adm').onclick=()=>{document.getElementById('pin-in').value='';document.getElementById('pin-err').classList.add('hidden');document.getElementById('m-pin').classList.replace('hidden','flex')};
+ document.getElementById('b-cpin').onclick=()=>document.getElementById('m-pin').classList.replace('flex','hidden');
+ document.getElementById('b-okpin').onclick=()=>{if(document.getElementById('pin-in').value.trim()===getPin()){document.getElementById('m-pin').classList.replace('flex','hidden');rAdm();document.getElementById('m-adm').classList.replace('hidden','flex')}else document.getElementById('pin-err').classList.remove('hidden')};
+ document.getElementById('b-cadm').onclick=()=>document.getElementById('m-adm').classList.replace('flex','hidden');
+ document.getElementById('ad-q').oninput=rAdm;document.getElementById('b-csv').onclick=exCsv;
+ document.getElementById('b-sgf').onclick=()=>{const v=document.getElementById('ad-gf').value.trim();try{localStorage.setItem(GFK,v)}catch(e){}syncGfBtn();toast(v?'Link Google Form disimpan':'Link dihapus')};
+ document.getElementById('b-snp').onclick=()=>{const v=document.getElementById('ad-np').value.trim();if(v.length<4)return toast('Minimal 4 karakter');try{localStorage.setItem(PINK,v)}catch(e){}document.getElementById('ad-np').value='';toast('PIN diperbarui')};
+ rS1();rGroups();rEdu();rAff();rPills();goS(st.s);nav('home');prog();syncGfBtn();
+});
+</script>
+</body>
+</html>
